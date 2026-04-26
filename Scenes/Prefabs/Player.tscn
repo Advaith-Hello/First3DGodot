@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bhlbfcamajifd"]
+
+[ext_resource type="Script" uid="uid://c3gqjhro680d4" path="res://Scripts/Player/player.gd" id="1_fiu32"]
+[ext_resource type="Texture2D" uid="uid://byksgfddwxjmg" path="res://Assets/Static/Crosshair.png" id="2_42ksm"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fiu32"]
+radius = 1.0
+height = 6.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fiu32"]
+radius = 1.0
+height = 6.0
+
+[node name="Player" type="CharacterBody3D" unique_id=2118927388]
+script = ExtResource("1_fiu32")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1898575727]
+visible = false
+mesh = SubResource("CapsuleMesh_fiu32")
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=401966075]
+shape = SubResource("CapsuleShape3D_fiu32")
+
+[node name="RayCast" type="RayCast3D" parent="." unique_id=156270860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+target_position = Vector3(0, -2, 0)
+
+[node name="Pivot" type="Node3D" parent="." unique_id=266700037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Camera" type="Camera3D" parent="Pivot" unique_id=815318401]
+near = 0.001
+
+[node name="WeaponRay" type="RayCast3D" parent="Pivot" unique_id=2075523915]
+target_position = Vector3(0, 0, 1000)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1223452320]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1512331246]
+texture_filter = 1
+offset_left = 551.0
+offset_top = 299.0
+offset_right = 1063.0
+offset_bottom = 811.0
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_42ksm")
