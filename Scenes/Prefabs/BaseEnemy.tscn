@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://53cfnl6ecd6o"]
+
+[ext_resource type="Script" uid="uid://dl1b0hldm7yb0" path="res://Scripts/Enemy/base.gd" id="1_ugnox"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qmfpq"]
+radius = 1.0
+height = 6.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ugnox"]
+radius = 1.0
+height = 6.0
+
+[node name="Enemy" type="CharacterBody3D" unique_id=668857089 groups=["Enemy"]]
+script = ExtResource("1_ugnox")
+total_health = 0.1
+iframe_cooldown = 0.1
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=118098362]
+mesh = SubResource("CapsuleMesh_qmfpq")
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=394689764]
+shape = SubResource("CapsuleShape3D_ugnox")
+
+[node name="RayCast" type="RayCast3D" parent="." unique_id=1333727214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+target_position = Vector3(0, -2, 0)

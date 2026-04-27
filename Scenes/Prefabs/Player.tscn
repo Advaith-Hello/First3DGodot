@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c3gqjhro680d4" path="res://Scripts/Player/player.gd" id="1_fiu32"]
 [ext_resource type="Texture2D" uid="uid://byksgfddwxjmg" path="res://Assets/Static/Crosshair.png" id="2_42ksm"]
+[ext_resource type="Script" uid="uid://ripc3s1oapv2" path="res://Scripts/Player/shoot.gd" id="2_qkbd8"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_fiu32"]
 radius = 1.0
@@ -11,7 +12,7 @@ height = 6.0
 radius = 1.0
 height = 6.0
 
-[node name="Player" type="CharacterBody3D" unique_id=2118927388]
+[node name="Player" type="CharacterBody3D" unique_id=2118927388 groups=["Player"]]
 script = ExtResource("1_fiu32")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1898575727]
@@ -32,7 +33,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 near = 0.001
 
 [node name="WeaponRay" type="RayCast3D" parent="Pivot" unique_id=2075523915]
-target_position = Vector3(0, 0, 1000)
+target_position = Vector3(0, 0, -1000)
+script = ExtResource("2_qkbd8")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1223452320]
 

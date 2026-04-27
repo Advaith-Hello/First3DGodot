@@ -6,7 +6,7 @@ extends CharacterBody3D
 
 @export var camera_fov = 100.0
 @export var camera_fov_lerp = 0.2
-@export var sprint_fov_mul = 1.2
+@export var sprint_fov_mul = 1.35
 
 @export var floor_friction = 0.95
 @export var air_friction = 0.99
@@ -15,7 +15,7 @@ extends CharacterBody3D
 @export var air_accel = 32.0
 
 @export var normal_speed = 48.0
-@export var sprint_speed = 128.0
+@export var sprint_speed = 196.0
 
 @export var gravity = 92.0
 @export var jump = 64.0
@@ -26,6 +26,7 @@ extends CharacterBody3D
 @onready var raycast = $RayCast
 
 var target_velocity = Vector3.ZERO
+var is_sprinting = false
 
 var fov_modifier = 1.0
 var camera_pitch = 0.0
@@ -90,6 +91,8 @@ func _physics_process(delta: float) -> void:
 	
 	if direction != Vector3.ZERO:
 		direction = direction.normalized()
+	else:
+		is_sprinting = false
 	
 	if not is_on_floor():
 		target_velocity.y -= gravity * delta
@@ -101,7 +104,12 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("player_slam") and not ray_on_floor():
 		target_velocity.y -= slam
 	
-	if Input.is_action_pressed("player_sprint"):
+	if Input.is_action_just_pressed("player_sprint"):
+		is_sprinting = true
+	
+	if is_on_wall(): is_sprinting = false
+	
+	if is_sprinting:
 		current_speed = sprint_speed
 		fov_modifier = sprint_fov_mul
 	else:

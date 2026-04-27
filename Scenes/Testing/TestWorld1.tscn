@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bsh4466ktlvfj"]
 
 [ext_resource type="PackedScene" uid="uid://bhlbfcamajifd" path="res://Scenes/Prefabs/Player.tscn" id="1_y6efv"]
+[ext_resource type="PackedScene" uid="uid://53cfnl6ecd6o" path="res://Scenes/Prefabs/BaseEnemy.tscn" id="2_m2sxa"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_y6efv"]
 size = Vector3(150, 1, 150)
@@ -91,3 +92,6 @@ mesh = SubResource("BoxMesh_xosha")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/Ground5" unique_id=227822412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.483501, 0.4358406, 30.024975)
 shape = SubResource("ConcavePolygonShape3D_xosha")
+
+[node name="Enemy" parent="." unique_id=668857089 instance=ExtResource("2_m2sxa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.87219, -1.5000005, 49.37083)
