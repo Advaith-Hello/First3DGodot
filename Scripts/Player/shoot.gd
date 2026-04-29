@@ -14,8 +14,9 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("player_shoot") and is_colliding():
 		
 		if cooldown_timer < shoot_cooldown: return
-		var enemy = get_collider()
-		if not enemy.is_in_group("Enemy"): return
+		var collider = get_collider()
+		if not collider.is_in_group("Enemy"): return
+		var enemy: Enemy = collider
 		
 		enemy.take_damage(10)
 	

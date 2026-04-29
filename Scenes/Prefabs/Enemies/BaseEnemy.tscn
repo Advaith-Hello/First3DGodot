@@ -10,7 +10,7 @@ height = 6.0
 radius = 1.0
 height = 6.0
 
-[node name="Enemy" type="CharacterBody3D" unique_id=668857089 groups=["Enemy"]]
+[node name="BaseEnemy" type="CharacterBody3D" unique_id=668857089 groups=["Enemy"]]
 script = ExtResource("1_ugnox")
 total_health = 0.1
 iframe_cooldown = 0.1
@@ -20,7 +20,3 @@ mesh = SubResource("CapsuleMesh_qmfpq")
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=394689764]
 shape = SubResource("CapsuleShape3D_ugnox")
-
-[node name="RayCast" type="RayCast3D" parent="." unique_id=1333727214]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
-target_position = Vector3(0, -2, 0)

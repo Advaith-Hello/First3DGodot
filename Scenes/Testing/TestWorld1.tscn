@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bsh4466ktlvfj"]
 
-[ext_resource type="PackedScene" uid="uid://bhlbfcamajifd" path="res://Scenes/Prefabs/Player.tscn" id="1_y6efv"]
-[ext_resource type="PackedScene" uid="uid://53cfnl6ecd6o" path="res://Scenes/Prefabs/BaseEnemy.tscn" id="2_m2sxa"]
+[ext_resource type="PackedScene" uid="uid://bhlbfcamajifd" path="res://Scenes/Prefabs/Player/Player.tscn" id="1_y6efv"]
+[ext_resource type="PackedScene" uid="uid://53cfnl6ecd6o" path="res://Scenes/Prefabs/Enemies/BaseEnemy.tscn" id="2_m2sxa"]
+[ext_resource type="PackedScene" uid="uid://bwhjpbc5j8uem" path="res://Scenes/Prefabs/Enemies/MovingEnemy.tscn" id="3_6b5pw"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_y6efv"]
 size = Vector3(150, 1, 150)
@@ -93,5 +94,12 @@ mesh = SubResource("BoxMesh_xosha")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.483501, 0.4358406, 30.024975)
 shape = SubResource("ConcavePolygonShape3D_xosha")
 
-[node name="Enemy" parent="." unique_id=668857089 instance=ExtResource("2_m2sxa")]
+[node name="BaseEnemy" parent="." unique_id=668857089 instance=ExtResource("2_m2sxa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.87219, -1.5000005, 49.37083)
+total_health = 100.0
+
+[node name="MovingEnemy" parent="." unique_id=1728349609 instance=ExtResource("3_6b5pw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.429604, 0, 0)
+max_speed = 240.0
+total_health = 100.0
+iframe_cooldown = 0.1
